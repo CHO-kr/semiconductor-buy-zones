@@ -78,13 +78,16 @@ Python 3만 있으면 된다. `codex/zones.py`만 numpy가 필요하다.
    ```
 3. 새 기준가와 최근 저점을 보고 `inputs.json`의 `zones`를 정한 뒤 `python -X utf8 scripts/final.py`를 돌린다. 구간별 기대수익, 도달 확률, 평균 매수가, 가정별 민감도가 나온다.
 4. `python -X utf8 scripts/filings.py`로 엔비디아의 최근 공시를 본다. `!`가 붙은 공시는 본문을 읽고 문서에 빠진 사실이 없는지 확인한다. 국내 종목은 [전자공시시스템](https://dart.fss.or.kr/)에서 직접 본다.
-5. 문서를 고치고 커밋한다.
+5. 문서를 고치고 커밋한다. 유의 종목 구간과 일정이 바뀌면 `inputs.json`의 `watch`와 `events`도 고친다. 현황판이 이 값을 쓴다.
 
 | 스크립트 | 하는 일 |
 |---|---|
 | `scen.py`, `zones.py`, `final.py` | 위의 본 계산 |
 | `value.py` | PBR 범위와 바닥 가격, 마이크론 실적 다음 날 반응 24번, -50% 뒤의 성적 54번 |
 | `filings.py` | 엔비디아의 최근 60일 SEC 공시 목록. 뒤에 숫자를 붙이면 기간이 바뀐다 |
+| `dashboard.py`, `dashboard.html` | 시세, 지수, 이익 예상치, 공시, 뉴스 목록을 새로 받아 현황판 `data/dashboard.html`을 만든다. 구간은 바꾸지 않고, 새 예상치로 계산한 기준가를 옆에 보여 준다 |
+| `technical.py`, `brief.py` | 현황판이 쓰는 차트 지표 계산과 분석 글 검사 |
+| [`dashboard-update.md`](scripts/dashboard-update.md) | 시황, 뉴스, 차트 분석을 새로 써서 현황판을 갱신하는 순서 |
 | `check.py` | 유의 종목 구간과 SOXX 급락일 성과 대조 |
 | `prices.py` → `calc.py` | 주요 종목 10년 시세, 상관계수와 변동성 |
 | `cycles.py` | 과거 하락 구간과 수급 |

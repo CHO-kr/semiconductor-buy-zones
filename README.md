@@ -34,6 +34,14 @@ python -X utf8 scripts/zones.py   # 이동평균, 거래량 분포, 도달 확�
 python -X utf8 scripts/final.py   # 구간별 기대수익, 분할 매수 평균가, 가정별 민감도
 ```
 
+현황판도 만들 수 있다. 세 종목의 현재가와 구간, 이동평균·거래량·RSI 차트, 지지와 저항, 시나리오 적정가, 지수, 수급, 유의 종목, 일정, 공시를 한 화면에 그린다. 실행할 때마다 값을 새로 받는다.
+
+```bash
+python -X utf8 scripts/dashboard.py   # data/dashboard.html 을 만든다. 브라우저로 열면 된다
+```
+
+시황, 뉴스, 차트 분석 글은 Claude Code에 "[scripts/dashboard-update.md](scripts/dashboard-update.md)대로 현황판을 갱신해줘"라고 하면 새로 써서 싣는다. 출처와 날짜가 없거나 차트 분석의 숫자가 계산값과 다르면 싣지 않는다.
+
 내 가정으로 바꾸려면 [scripts/inputs.json](scripts/inputs.json)을 고친다.
 
 | 항목 | 뜻 |
@@ -44,6 +52,7 @@ python -X utf8 scripts/final.py   # 구간별 기대수익, 분할 매수 평균
 | `per`, `pbr_avg`, `pbr_low` | 적정가 계산에 쓰는 배수 |
 | `per_test`, `pbr_low_test` | 민감도 표에서 대신 넣어 볼 배수 |
 | `zones`, `tranche` | 매수 구간과 회차별 금액 비중 |
+| `stop`, `watch`, `events` | 현황판에 나오는 구간을 버리는 조건, 유의 종목, 일정 |
 
 ## 계산 방법
 
