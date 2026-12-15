@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.claude/
+CLAUDE.local.md
+
+# 시세와 재무 원본은 올리지 않는다
+data/*
+!data/README.md
+codex/zones_data.json
