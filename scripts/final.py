@@ -1,4 +1,4 @@
-"""구간별 기대수익, 도달 확률, 분할 매수 평균가, 배수 민감도, 유의 종목 가격 수준을 계산한다."""
+"""구간별 기대수익, 도달 확률, 분할 매수 평균가, 배수·확률·방식 민감도, 유의 종목 가격 수준을 계산한다."""
 from pathlib import Path
 import json, os, sys, urllib.request, urllib.parse, datetime as dt, math, random
 S = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]  # 저장소 폴더
@@ -51,6 +51,14 @@ print("민감도: 기본 확률에서 기대수익 35%가 되는 가격 (배수�
 for k in IN["stocks"].values():
     q = IN["weights"]["기본"]
     print(k["name"], {m: round(sum(a*b for a, b in zip(vals({**k, "per": m}), q)) / 1.35, 1) for m in k["per_test"]})
+# 확률과 계산 방식 민감도 (문서의 '가정을 바꾸면' 표)
+print("민감도: 확률과 계산 방식을 바꿨을 때 구간 기준가 (1차 / 핵심 / 공포)와 inputs.json 가격 대비 기대값")
+for k in IN["stocks"].values():
+    case = [(f"확률 {w}", k, q) for w, q in WT.items()]
+    if k["method"] != "per": case.append(("세 시나리오 모두 PER", {**k, "method": "per"}, WT["기본"]))
+    case += [(f"하단 PBR {m}", {**k, "pbr_low": m}, WT["기본"]) for m in k.get("pbr_low_test", [])]
+    for t, j, q in case:
+        e = sum(a*b for a, b in zip(vals(j), q)); print(f"  {k['name']} {t}: " + " / ".join(f"{e/r:,.0f}" for r in (1.2, 1.35, 1.5)) + f" | 기대값 {e:,.0f} ({(e/k['price']-1)*100:+.0f}%)")
 # 유의 종목 가격 수준
 L = {"033780.KS":"KT&G","068270.KS":"셀트리온","207940.KS":"삼성바이오로직스","055550.KS":"신한지주","105560.KS":"KB금융","271560.KS":"오리온","000100.KS":"유한양행","030200.KS":"KT","XLV":"XLV","RSP":"RSP","XLP":"XLP","TSM":"TSMC","AVGO":"브로드컴","MU":"마이크론","META":"메타","AMZN":"아마존","MSFT":"마이크로소프트","GOOGL":"알파벳","064350.KS":"현대로템","267260.KS":"HD현대일렉트릭","042700.KS":"한미반도체","402340.KS":"SK스퀘어","CRWV":"코어위브","ORCL":"오라클"}
 for s, n in L.items():

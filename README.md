@@ -16,6 +16,8 @@
 
 ![세 종목의 매수 구간](docs/charts/01-overview.png)
 
+구간은 가정에 민감하다. 확률을 비관적으로(30/35/35%) 바꾸면 핵심 구간의 기준가는 삼성전자 147,600원 → 136,700원, SK하이닉스 902,700원 → 795,700원, 엔비디아 $93 → $83로 내려간다. 계산 방식까지 바꾼 결과는 [가정을 바꾸면](docs/buy-zones.md#가정을-바꾸면)에 있다.
+
 - [매수 구간 문서](docs/buy-zones.md): 계산 근거, 유의 종목 20개, 실행 계획, 한계. [PDF](docs/buy-zones.pdf)와 [워드](docs/buy-zones.docx)도 있다.
 - [시장 분석](docs/market-analysis.md): 반도체 주가가 내린 이유와 종목별 판단
 - [인계서](HANDOFF.md): 다음 일정, 계산 방법, 다시 계산하는 순서, 약한 부분
@@ -29,7 +31,7 @@ git clone https://github.com/CHO-kr/semiconductor-buy-zones
 cd semiconductor-buy-zones
 python -X utf8 scripts/scen.py    # 시나리오별 적정가와 구간 기준가
 python -X utf8 scripts/zones.py   # 이동평균, 거래량 분포, 도달 확률
-python -X utf8 scripts/final.py   # 구간별 기대수익, 분할 매수 평균가
+python -X utf8 scripts/final.py   # 구간별 기대수익, 분할 매수 평균가, 가정별 민감도
 ```
 
 내 가정으로 바꾸려면 [scripts/inputs.json](scripts/inputs.json)을 고친다.
@@ -40,6 +42,7 @@ python -X utf8 scripts/final.py   # 구간별 기대수익, 분할 매수 평균
 | `profit_cut` | 시나리오마다 이익이 예상보다 줄어드는 비율 |
 | `eps_next`, `bps_now` | 내년 예상 주당순이익, 올해 말 예상 주당순자산 |
 | `per`, `pbr_avg`, `pbr_low` | 적정가 계산에 쓰는 배수 |
+| `per_test`, `pbr_low_test` | 민감도 표에서 대신 넣어 볼 배수 |
 | `zones`, `tranche` | 매수 구간과 회차별 금액 비중 |
 
 ## 계산 방법
