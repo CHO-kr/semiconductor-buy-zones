@@ -27,9 +27,9 @@ def levels(rows, ma, vp, step, p):
         s = r[i - 5:i + 6]
         if r[i][1] == max(x[1] for x in s): add(r[i][1], f"{int(r[i][0][5:7])}/{int(r[i][0][8:])} 고점")
         if r[i][2] == min(x[2] for x in s): add(r[i][2], f"{int(r[i][0][5:7])}/{int(r[i][0][8:])} 저점")
-    if sum(v < p * .995 for v, _ in L) < 3:  # 1년 안에 아래쪽 근거가 모자라면 2년치에서 앞뒤 20일의 저점을 찾는다
-        for i in range(20, len(rows) - 20):
-            if rows[i][2] == min(x[2] for x in rows[i - 20:i + 21]): add(rows[i][2], f"{rows[i][0][2:4]}년 {int(rows[i][0][5:7])}월 저점")
+    if sum(v < p * .995 for v, _ in L) < 3:  # 1년 안에 아래쪽 근거가 모자라면 2년치에서 같은 방식으로 저점을 찾는다
+        for i in range(5, len(rows) - 5):
+            if rows[i][2] == min(x[2] for x in rows[i - 5:i + 6]): add(rows[i][2], f"{rows[i][0][2:4]}년 {int(rows[i][0][5:7])}월 저점")
     avg = sum(q for _, q in vp) / len(vp)
     for lo, q in vp:
         if q >= avg * 1.6: add(lo + step / 2, f"거래 집중 {q:.1f}%")
