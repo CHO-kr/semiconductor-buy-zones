@@ -167,9 +167,9 @@
 
 ## 유의 종목
 
-세 종목과 함께 무너지지 않는 종목이 있어야 하락 때 핵심 구간까지 기다릴 수 있다.
+세 종목과 함께 무너지지 않는 종목이 있어야 하락 때 핵심 구간까지 기다릴 수 있다. 이 가운데 먼저 살 만한 다섯 종목과 그 이유는 [다섯 종목](picks.md)에 따로 정리했다. KT&G, DB손해보험, 애브비, TSMC, 마이크로소프트다. 새로 넣은 DB손해보험, 애브비, 마이크로소프트는 코덱스와 교차검증하지 않았다.
 
-![반도체가 급락한 날에도 여덟 종목은 평균으로 올랐다](charts/06-crash-days.png)
+![반도체가 급락한 날에도 아홉 종목은 평균으로 올랐다](charts/06-crash-days.png)
 
 <sub>야후 파이낸스 종가로 직접 계산 · 2026-06-15\~12-15, 126거래일 중 36일. 12/15는 두 종목이 평균 2.6% 내려 급락일에 들지 않는다</sub>
 
@@ -180,7 +180,9 @@
 | 종목 | 현재가 | 관심 구간 | 그 가격의 의미 | 다음 확인 | 가장 큰 위험 |
 | --- | --- | --- | --- | --- | --- |
 | [KT&G](https://wcomp.fnguide.com/CompanyInfo/Consensus?cmp_cd=033780) | 162,300원 | 159,700\~163,700원 | 2027년 예상 이익의 13배. [연 배당 8,000원](https://ktng.com/media/news/press-release/detail/313572) 기준 4.9%(중간배당 2,000원은 이미 지급) | 2월 초 4분기 실적(추정) | 담뱃세 인상, 영업외 손실 재발 |
-| [오리온](https://wcomp.fnguide.com/CompanyInfo/Consensus?cmp_cd=271560) | 115,200원 | 111,300\~114,800원 | 60일 평균 가격. 앞으로 1년 예상 이익의 9배 | 2월 초 4분기 실적(추정) | [해외법인 매출](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800165) 감소 |
+| [DB손해보험](https://wcomp.fnguide.com/CompanyInfo/Consensus?cmp_cd=005830) | 154,300원 | 142,000\~149,000원 | 최근 20일 저가 부근. 2027년 예상 이익의 5배 | 2월 4분기 실적(추정) | 자동차보험 손해율 상승, 투자손익 변동 |
+| [애브비](https://finance.yahoo.com/quote/ABBV/analysis/) | $280.53 | $280\~286 | 60일 평균 가격. 2027년 예상 이익의 17배 | 2/3 4분기 실적(추정) | 2027년부터 일부 약값 인하, 신약 성장 둔화 |
+| [오리온](https://wcomp.fnguide.com/CompanyInfo/Consensus?cmp_cd=271560) | 115,200원 | 111,300\~114,800원 | 60일 평균 가격. 앞으로 1년 예상 이익의 9배 | 2월 초 4분기 실적(추정) | [11월 영업이익 17.2% 감소](https://n.news.naver.com/mnews/article/008/0005454732), 원가 부담 |
 | [셀트리온](https://wcomp.fnguide.com/CompanyInfo/Consensus?cmp_cd=068270) | 210,000원 | 196,400\~204,000원 | 60일 평균 가격. 2027년 예상 이익의 24배 | 1/11 JP모건 헬스케어 행사(발표 여부 미확인) | 매출의 67%인 [신제품](https://www.celltrion.com/ko-kr/company/media-center/press-release/4965) 판매 둔화 |
 | [삼성바이오로직스](https://wcomp.fnguide.com/CompanyInfo/Consensus?cmp_cd=207940) | 1,372,000원 | 1,349,000\~1,407,000원 | 60일 평균 가격. 2027년 예상 이익의 30배 | 1월 하순 연간 실적(추정) | [유상증자와 공장 착공 지연](https://www.yna.co.kr/view/AKR20261209026800008) |
 | [신한지주](https://wcomp.fnguide.com/CompanyInfo/Consensus?cmp_cd=055550) | 78,800원 | 74,100\~77,900원 | 올해 장중 저가 76,000원 부근. 2027년 예상 이익의 6배 | 1/14 한국은행 금리 결정 | [경기 침체 걱정과 주택담보대출 자본규제 강화](https://n.news.naver.com/mnews/article/015/0005366229) |
@@ -204,6 +206,7 @@ TSMC, 브로드컴, 마이크론은 반도체가 급락한 날 거의 매번 함
 | [TSMC](https://investor.tsmc.com/english/financial-calendar) | $317.41 | $304.4\~319.0 | 올해 장중 저가 $311.70 | -4.0% | 1/8 12월 매출 | 증설 뒤 가동률 하락 |
 | [브로드컴](https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html) | $349.95 | $318.7\~336.5 | 20일 평균 $327.62 | -3.6% | 12/21 배당 기준일 | 이익률 하락, 고객 보증 부담 |
 | [마이크론](https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx) | $743.26 | $519\~577 | 11/25 장중 저가 $548.13 | -6.8% | 12/18 06:30 실적 설명회 | 이익률이 예고보다 낮은 것 |
+| [마이크로소프트](https://finance.yahoo.com/quote/MSFT/analysis/) | $422.28 | $414\~429 | 최근 20일 저가 $421.42 | 0.0% | 1/27 2분기 실적(추정) | AI 서비스 판매 부진, 클라우드 장애 |
 | [메타](https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/) | $657.72 | $614\~641 | 200일 평균 $627.51 | -0.9% | 1월 말 연간 실적(추정) | AI 투자비가 광고 성장을 잠식 |
 | [아마존](https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/) | $250.87 | $232\~240 | 11/25 장중 저가 $235.96 | -0.5% | 12/16 22:30 미국 소매판매 | 설비투자로 현금이 빠져나가는 것 |
 

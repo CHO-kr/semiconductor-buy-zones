@@ -20,7 +20,8 @@
 
 구간은 가정에 민감하다. 확률을 비관적으로(30/35/35%) 바꾸면 핵심 구간의 기준가는 삼성전자 147,600원 → 136,700원, SK하이닉스 903,000원 → 796,000원, 엔비디아 $93 → $83로 내려간다. 계산 방식까지 바꾼 결과는 [가정을 바꾸면](docs/buy-zones.md#가정을-바꾸면)에 있다.
 
-- [매수 구간 문서](docs/buy-zones.md): 계산 근거, 유의 종목 20개, 실행 계획, 한계. [PDF](docs/buy-zones.pdf)와 [워드](docs/buy-zones.docx)도 있다.
+- [매수 구간 문서](docs/buy-zones.md): 계산 근거, 유의 종목 23개, 실행 계획, 한계. [PDF](docs/buy-zones.pdf)와 [워드](docs/buy-zones.docx)도 있다.
+- [세 종목 밖에서 고른 다섯 종목](docs/picks.md): KT&G, DB손해보험, 애브비, TSMC, 마이크로소프트를 고른 이유와 위험, 사는 순서. 코덱스와 교차검증하기 전이다.
 - [시장 분석](docs/market-analysis.md): 시황, 차트 분석, 종목별 새 소식과 메모리 가격 전망
 - [인계서](HANDOFF.md): 다음 일정, 계산 방법, 다시 계산하는 순서, 약한 부분
 
@@ -55,6 +56,7 @@ python -X utf8 scripts/dashboard.py   # data/dashboard.html 을 만든다. 브�
 | `per_test`, `pbr_low_test` | 민감도 표에서 대신 넣어 볼 배수 |
 | `zones`, `tranche` | 매수 구간과 회차별 금액 비중 |
 | `stop`, `watch`, `events` | 현황판에 나오는 구간을 버리는 조건, 유의 종목, 일정 |
+| `picks` | 다섯 종목 그래프에 넣을 종목. `watch`에 있는 것만 쓴다 |
 
 ## 계산 방법
 

@@ -1,6 +1,6 @@
 """문서의 그래프를 다시 그려 docs/charts/ 에 저장한다. matplotlib 이 필요하다.
 
-  python -X utf8 scripts/charts.py            01, 03~08 을 모두 그리기
+  python -X utf8 scripts/charts.py            01, 03~09 를 모두 그리기
   python -X utf8 scripts/charts.py 03 08      고른 것만 그리기
 
 지금 가격, 적정가, 구간, 일정은 inputs.json 에서 읽고 과거 시세는 야후 파이낸스에서 받는다. 06 은 scen.py 를 먼저 돌려야 한다.
@@ -96,7 +96,7 @@ def price(sym, name, ticks, lo, hi):
 
 def crash():
     t = sorted(json.loads((S / "data" / "crash.json").read_text(encoding="utf8")), key=lambda r: -r[1]); up = [r for r in t if r[1] > 0]; n = max(r[3] for r in t)
-    c = Canvas(91 + len(t) * 18.5 + 8, f"반도체가 급락한 날에도 {['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟'][len(up)]} 종목은 평균으로 올랐다", f"삼성전자·SK하이닉스가 평균 3% 이상 내린 {n}일의 하루 평균 수익률, %"); x = lambda v: 495 + v * 39.5
+    c = Canvas(91 + len(t) * 18.5 + 8, f"반도체가 급락한 날에도 {['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][len(up)]} 종목은 평균으로 올랐다", f"삼성전자·SK하이닉스가 평균 3% 이상 내린 {n}일의 하루 평균 수익률, %"); x = lambda v: 495 + v * 39.5
     c.text(650, 65, "함께 내린 날", 10, SUB, ha="right")
     for i, r in enumerate(t):
         y = 79 + i * 18.5; pos = r[1] > 0; c.text(21, y + 10, r[0], 10.5, INK if pos else SUB, pos); c.rect(min(x(0), x(r[1])), y, max(x(0), x(r[1])), y + 11.5, BLUE if pos else GRAY)
@@ -137,7 +137,25 @@ def technical():
         c.line([x(j) for j in xs if rs[j]], [yr(max(20, min(80, rs[j]))) for j in xs if rs[j]], INK, 1.2, zorder=4); c.dot(x(len(r) - 1), yr(max(20, rs[-1])), INK, 3); c.text(x0, 358, f"RSI {rs[-1]:.1f}", 10.5, INK, rs[-1] <= 30)
     c.save("08-technical.png")
 
+def picks():
+    """고른 다섯 종목이 반도체 급락일에 어땠는지. 국내와 미국은 급락일이 달라 나눠 그린다."""
+    r = {s: {b[0]: b[1] / a[1] - 1 for a, b in zip(daily(s), daily(s)[1:]) if "2026-06-15" <= b[0] < ASOF} for s in (*KR, "SOXX", *IN["picks"])}; a, b = (r[s] for s in KR); r["KR"] = {d: (a[d] + b[d]) / 2 for d in a if d in b}
+    name = {w["symbol"]: w["name"] for w in IN["watch"]}; G = []
+    for head, base, label, syms in (("국내", "KR", "삼성전자·SK하이닉스 평균", [s for s in IN["picks"] if s.endswith(".KS")]), ("미국", "SOXX", "반도체 ETF SOXX", [s for s in IN["picks"] if not s.endswith(".KS")])):
+        days = [d for d, v in r[base].items() if v <= -.03]; row = lambda s, n: (n, sum(r[s][d] for d in days if d in r[s]) / sum(d in r[s] for d in days) * 100, sum(r[s].get(d, 0) < 0 for d in days), s == base)
+        G.append((f"{head} 급락일 {len(days)}일", sorted((row(s, name[s]) for s in syms), key=lambda q: -q[1]) + [row(base, label)]))
+    up = sum(q[1] > .05 for _, g in G for q in g); n = ["", "하나", "둘", "셋", "넷", "다섯"][up]
+    c = Canvas(96 + sum(34 + 21 * len(g) for _, g in G), f"다섯 중 {n}은 반도체가 급락한 날에도 평균으로 올랐다", "급락일의 하루 평균 수익률, % · 6월 15일부터 · 급락일은 맨 아래 회색 줄이 3% 이상 내린 날"); x = lambda v: 520 + v * 38; y = 82
+    c.text(650, 66, "내린 날", 10, SUB, ha="right")
+    for head, g in G:
+        c.text(21, y + 8, head, 10.5, SUB); y += 20; top = y
+        for q, v, k, ref in g:
+            pos = v > .05; c.text(21, y + 10, q, 11, SUB if ref else INK, not ref); c.rect(min(x(0), x(v)), y, max(x(0), x(v)), y + 12, BLUE if pos else GRAY if ref else "#8f8e84")
+            c.text(x(v) + (5 if pos else -5), y + 10, f"{v:+.1f}" if abs(v) >= .05 else "0.0", 10.5, SUB if ref else INK, ha="left" if pos else "right"); c.text(650, y + 10, f"{k}일", 10.5, SUB, ha="right"); y += 21
+        c.line([x(0)] * 2, [top - 4, y - 5], GRAY, 1, zorder=3); y += 14
+    c.save("09-picks.png")
+
 won = lambda *v: [(a * 10000, f"{a}만") for a in v]
 JOB = {"01": overview, "03": lambda: price("005930.KS", "03-samsung.png", won(10, 15, 20, 25, 30, 35), 95000, 380000), "04": lambda: price("000660.KS", "04-skhynix.png", won(50, 75, 100, 150, 200, 300), 480000, 3150000),
-       "05": lambda: price("NVDA", "05-nvidia.png", [(v, f"${v}") for v in (50, 75, 100, 150, 200, 250)], 48, 262), "06": crash, "07": calendar, "08": technical}
+       "05": lambda: price("NVDA", "05-nvidia.png", [(v, f"${v}") for v in (50, 75, 100, 150, 200, 250)], 48, 262), "06": crash, "07": calendar, "08": technical, "09": picks}
 for j in sys.argv[1:] or JOB: JOB[j]()
