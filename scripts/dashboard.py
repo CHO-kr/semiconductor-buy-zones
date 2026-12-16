@@ -47,12 +47,24 @@ def chart(sym, days=400):
     day = lambda t: (dt.datetime.fromtimestamp(t, dt.timezone.utc) + dt.timedelta(seconds=off)).date().isoformat()
     rows = {day(t): [day(t), h, l, c, v or 0] for t, h, l, c, v in zip(r["timestamp"], q["high"], q["low"], q["close"], q["volume"]) if c and h and l}
     return r["meta"], list(rows.values())
+def today_meta(sym):
+    """현재가와 전일 종가(previousClose). 일봉은 전날 값이 비거나 틀리게 오는 날이 있어 전일 대비를 일봉으로 계산하지 않는다."""
+    m = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=1d&interval=5m"))["chart"]["result"][0]["meta"]
+    if not m.get("previousClose"): raise ValueError(f"{sym} 전일 종가가 없음")
+    return m
+def closes(rows, day, prev):
+    """day 앞날까지의 종가. 마지막 값이 전일 종가와 다르면, 전날이 빠졌을 때는 더하고 틀렸을 때는 바꾼다."""
+    h = [(r[0], r[3]) for r in rows if r[0] < day]; d = dt.date.fromisoformat(day); d -= dt.timedelta(days={0: 3, 6: 2}.get(d.weekday(), 1))
+    if abs(h[-1][1] / prev - 1) > .0005:
+        if h[-1][0] >= d.isoformat(): h.pop()
+        h.append((d.isoformat(), prev))
+    return [c for _, c in h]
 def quote(sym):
     """현재가, 전일 대비 %, 시각, 장 상태. 국내는 네이버, 미국은 야후."""
     if sym.endswith(".KS"):
         d = json.loads(get(f"https://m.stock.naver.com/api/stock/{sym[:6]}/basic"))
         return dict(price=num(d["closePrice"]), chg=num(d["fluctuationsRatio"]), at=d["localTradedAt"], open=d["marketStatus"] == "OPEN")
-    m, rows = chart(sym, 12); p = m["regularMarketPrice"]; at = dt.datetime.fromtimestamp(m["regularMarketTime"], KST); prev = rows[-2][3]
+    m = today_meta(sym); p, prev = m["regularMarketPrice"], m["previousClose"]; at = dt.datetime.fromtimestamp(m["regularMarketTime"], KST)
     end = m["currentTradingPeriod"]["regular"]["end"]
     return dict(price=p, chg=(p / prev - 1) * 100, at=at.isoformat(), open=m["currentTradingPeriod"]["regular"]["start"] <= time.time() < end)
 def future(today=NOW.date()):
@@ -63,12 +75,14 @@ def future(today=NOW.date()):
 INDEX = [("KOSPI", "^KS11", "코스피"), ("KOSDAQ", "^KQ11", "코스닥"), (None, "^GSPC", "S&P 500"), (None, "^IXIC", "나스닥"), (None, "^SOX", "필라델피아 반도체"), (None, min(future())[1], "나스닥100 선물"), (None, "^VIX", "변동성지수 VIX"), (None, "KRW=X", "원/달러"), (None, "^TNX", "미국 10년 금리")]
 def index(nv, sym, name):
     """지수 하나: 지금 값, 전일 대비, 한 달 변화, 최근 60일 선"""
-    m, rows = chart(sym, 100); c = [r[3] for r in rows]; p = m["regularMarketPrice"]; at = dt.datetime.fromtimestamp(m["regularMarketTime"], KST).isoformat(); live = None
-    local = (dt.datetime.fromtimestamp(m["regularMarketTime"], dt.timezone.utc) + dt.timedelta(seconds=m.get("gmtoffset", 0))).date().isoformat()
+    _, rows = chart(sym, 100)
     if nv:
-        d = json.loads(get(f"https://m.stock.naver.com/api/index/{nv}/basic")); p, at, live = num(d["closePrice"]), d["localTradedAt"], d["marketStatus"] == "OPEN"; local = at[:10]
-    if rows[-1][0] == local: c[-1] = p
-    else: c.append(p)
+        d = json.loads(get(f"https://m.stock.naver.com/api/index/{nv}/basic")); p, at, live = num(d["closePrice"]), d["localTradedAt"], d["marketStatus"] == "OPEN"; prev = p - num(d["compareToPreviousClosePrice"]); local = at[:10]
+    else:
+        m = today_meta(sym); p, prev, live = m["regularMarketPrice"], m["previousClose"], None; at = dt.datetime.fromtimestamp(m["regularMarketTime"], KST).isoformat()
+        night = 6 * 3600 if sym.endswith(".CME") else 0  # 선물은 현지 18시부터 다음 거래일이다
+        local = (dt.datetime.fromtimestamp(m["regularMarketTime"], dt.timezone.utc) + dt.timedelta(seconds=m.get("gmtoffset", 0) + night)).date().isoformat()
+    c = closes(rows, local, prev) + [p]
     rate = sym == "^TNX"; diff = lambda a: round(p - a, 2) if rate else round((p / a - 1) * 100, 2)
     return dict(name=name, value=round(p, 2), chg=diff(c[-2]), month=diff(c[-22]), unit="%p" if rate else "%", at=at, open=live, spark=[round(x, 2) for x in c[-60:]])
 def money_flow():
